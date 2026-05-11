@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Forgive Me, I Was a Fool 💔 | Mobile Optimized</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* removes tap flash on mobile */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fdeff2 0%, #ffe6ef 100%);
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Comic Neue', 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+        }
+
+        /* forgiveness card - fluid width, mobile first */
+        .forgiveness-card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 250, 245, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 56px;
+            box-shadow: 0 20px 35px rgba(210, 60, 90, 0.2), 0 6px 14px rgba(0,0,0,0.08);
+            overflow: hidden;
+            text-align: center;
+            padding: 1.6rem 1.2rem 2rem;
+            transition: all 0.2s ease;
+            border: 2px solid #ffb7c5;
+        }
+
+        /* roses decoration */
+        .rose-deco {
+            position: relative;
+            margin: 0 auto 0.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rose-icon {
+            font-size: 2.4rem;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+            animation: gentleFloat 4s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 7vw, 2.4rem);
+            font-weight: 800;
+            color: #a13e4d;
+            letter-spacing: -0.3px;
+            margin: 0.5rem 0 0.3rem;
+            text-shadow: 2px 2px 0 #ffe0e7;
+            line-height: 1.2;
+            word-break: keep-all;
+        }
+
+        .sub-apology {
+            background: #ffeff4;
+            display: inline-block;
+            padding: 0.35rem 1.2rem;
+            border-radius: 60px;
+            font-size: clamp(0.85rem, 4vw, 1rem);
+            color: #bc5a6b;
+            font-weight: 600;
+            margin: 0.6rem auto 1rem;
+            backdrop-filter: blur(2px);
+        }
+
+        /* sad animal gallery - responsive grid */
+        .sad-animals {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin: 1.5rem 0 1.2rem;
+        }
+
+        .sad-creature {
+            background: #fff6f8;
+            border-radius: 50px;
+            padding: 0.6rem 0.5rem;
+            width: clamp(85px, 22vw, 115px);
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(170, 70, 90, 0.12);
+            transition: transform 0.2s;
+            border: 1px solid #ffc0cb;
+        }
+
+        .sad-creature:active {
+            transform: scale(0.97);
+        }
+
+        .animal-emoji {
+            font-size: clamp(2.4rem, 8vw, 3.4rem);
+            display: block;
+            line-height: 1;
+        }
+
+        .saying {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #b34e62;
+            background: #fff0f0;
+            border-radius: 30px;
+            padding: 0.2rem 0.4rem;
+            margin-top: 6px;
+            display: inline-block;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow-x: auto;
+            white-space: normal;
+            word-break: keep-all;
+        }
+
+        /* flowers row */
+        .flower-border {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .flower {
+            font-size: 1.8rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .sorry-badge {
+            font-size: 0.9rem;
+            background: #e6c3cf;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            color: #5f2e3a;
+            font-weight: bold;
+            margin: 8px 0 20px;
+            display: inline-block;
+        }
+
+        /* BUTTON section - optimized for touch */
+        .button-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0 1rem;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn {
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.2, 1.2, 0.4, 1), background 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            box-shadow: 0 8px 14px rgba(0, 0, 0, 0.12);
+            border-radius: 80px;
+            padding: 0.8rem 1.4rem;
+            font-size: clamp(1.2rem, 5vw, 1.7rem);
+            min-width: 120px;
+            text-align: center;
+            touch-action: manipulation;
+        }
+
+        .btn-yes {
+            background: #d46b82;
+            color: white;
+            border: 2px solid #ffbfcf;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+
+        .btn-no {
+            background: #b0aa9e;
+            color: #2f2e2e;
+            border: 2px solid #e7cfd4;
+        }
+
+        .btn-no:active {
+            transform: scale(0.96);
+            background: #9e9688;
+        }
+
+        /* response message */
+        .response-message {
+            margin-top: 1.8rem;
+            padding: 0.9rem;
+            background: #fff0f3ee;
+            border-radius: 50px;
+            font-size: clamp(0.9rem, 3.8vw, 1.15rem);
+            font-weight: 500;
+            color: #a13e50;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+            line-height: 1.4;
+        }
+
+        /* background floating flowers */
+        .bg-flower {
+            position: fixed;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2%;
+            opacity: 0.45;
+        }
+
+        .bg-flower span {
+            font-size: clamp(1.6rem, 6vw, 2.4rem);
+            animation: spinSlow 45s infinite linear;
+        }
+
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+
+        footer {
+            font-size: 0.7rem;
+            margin-top: 2rem;
+            opacity: 0.75;
+            color: #be7b8b;
+        }
+
+        /* responsive touch adjustments */
+        @media (max-width: 550px) {
+            .forgiveness-card {
+                padding: 1.2rem 1rem 1.6rem;
+                border-radius: 48px;
+            }
+
+            .button-area {
+                gap: 1rem;
+            }
+
+            .btn {
+                min-width: 105px;
+                padding: 0.7rem 1rem;
+            }
+
+            .sad-animals {
+                gap: 0.7rem;
+            }
+
+            .saying {
+                font-size: 0.68rem;
+                white-space: normal;
+            }
+
+            .rose-icon {
+                font-size: 2rem;
+            }
+        }
+
+        /* small devices */
+        @media (max-width: 420px) {
+            .btn {
+                min-width: 90px;
+                font-size: 1.1rem;
+                padding: 0.6rem 0.8rem;
+            }
+
+            .sad-creature {
+                width: 80px;
+            }
+
+            .animal-emoji {
+                font-size: 2.2rem;
+            }
+
+            .flower {
+                font-size: 1.4rem;
+            }
+            .forgiveness-card {
+                padding: 1rem 0.9rem 1.4rem;
+            }
+        }
+
+        /* prevent overflow on very tiny */
+        @media (max-width: 360px) {
+            .btn {
+                min-width: 82px;
+                font-size: 1rem;
+            }
+            .sad-creature {
+                width: 74px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ambient floating flowers background (mobile friendly) -->
+<div class="bg-flower" aria-hidden="true">
+    <span>🌸</span><span>🌼</span><span>🌷</span><span>🌹</span><span>🌻</span><span>🌺</span>
+</div>
+
+<div class="forgiveness-card">
+    <!-- roses top animated -->
+    <div class="rose-deco">
+        <span class="rose-icon">🌹</span>
+        <span class="rose-icon">🌹</span>
+        <span class="rose-icon">🥀</span>
+        <span class="rose-icon">🌹</span>
+    </div>
+
+    <h1>Forgive me for being a fool 🤕</h1>
+    <div class="sub-apology">I messed up, and I'm truly sorry...</div>
+
+    <!-- sad cartoon animals apologizing -->
+    <div class="sad-animals">
+        <div class="sad-creature">
+            <div class="animal-emoji">🐶🥺</div>
+            <div class="saying">"sorry... woof"</div>
+        </div>
+        <div class="sad-creature">
+            <div class="animal-emoji">🐱💧</div>
+            <div class="saying">"meow... sorry"</div>
+        </div>
+        <div class="sad-creature">
+            <div class="animal-emoji">🐻‍❄️😞</div>
+            <div class="saying">"forgive me?"</div>
+        </div>
+        <div class="sad-creature">
+            <div class="animal-emoji">🐧💔</div>
+            <div class="saying">"i'm a fool, sorry"</div>
+        </div>
+    </div>
+
+    <!-- flowers & sorry theme -->
+    <div class="flower-border">
+        <span class="flower">🌼</span>
+        <span class="flower">🌻</span>
+        <span class="flower">🌹</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🏵️</span>
+    </div>
+    <div class="sorry-badge">
+        💌 SORRY ❤️‍🩹 SORRY 💌
+    </div>
+
+    <!-- Interactive Yes / No buttons -->
+    <div class="button-area">
+        <button class="btn btn-yes" id="yesButton">YES 💖</button>
+        <button class="btn btn-no" id="noButton">NO 😔</button>
+    </div>
+
+    <!-- dynamic message -->
+    <div class="response-message" id="responseMsg">
+        🌷 click YES to forgive this fool... or keep pressing NO? 🌷
+    </div>
+
+    <footer>
+        🌹 every NO makes the YES bigger... because I really need your forgiveness 🌹
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const yesBtn = document.getElementById('yesButton');
+        const noBtn = document.getElementById('noButton');
+        const responseMsgDiv = document.getElementById('responseMsg');
+
+        // scale control for YES button
+        let currentYesScale = 1;
+        const scaleIncrement = 0.18;
+        const maxScale = 3.4;   // optimal max scale for mobile & desktop
+        let noClickCount = 0;
+
+        // apply initial transition style & origin for smooth scaling
+        yesBtn.style.transition = "transform 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.2s";
+        yesBtn.style.transformOrigin = "center center";
+        yesBtn.style.willChange = "transform";
+
+        // helper update YES scale
+        function updateYesButtonScale(scaleValue) {
+            let newScale = Math.min(scaleValue, maxScale);
+            newScale = Math.max(1, newScale);
+            yesBtn.style.transform = `scale(${newScale})`;
+            // enhance shadow on bigger size for better mobile feel
+            if (newScale > 1.5) {
+                yesBtn.style.boxShadow = "0 14px 25px rgba(190, 70, 90, 0.35)";
+                yesBtn.style.zIndex = "20";
+            } else {
+                yesBtn.style.boxShadow = "0 8px 14px rgba(0, 0, 0, 0.12)";
+                yesBtn.style.zIndex = "10";
+            }
+            return newScale;
+        }
+
+        // initial scale
+        updateYesButtonScale(currentYesScale);
+
+        // Helper: floating flowers effect when forgiven
+        function createFloatingFlowerEffect(intensity = 12) {
+            const flowersList = ['🌹','🌸','🌼','🌺','🌷','💐','🌻','🥀'];
+            for (let i = 0; i < intensity; i++) {
+                const flowerSpan = document.createElement('span');
+                flowerSpan.innerText = flowersList[Math.floor(Math.random() * flowersList.length)];
+                flowerSpan.style.position = 'fixed';
+                flowerSpan.style.bottom = '0px';
+                flowerSpan.style.left = Math.random() * 100 + '%';
+                flowerSpan.style.fontSize = (Math.random() * 28 + 18) + 'px';
+                flowerSpan.style.pointerEvents = 'none';
+                flowerSpan.style.zIndex = '999';
+                flowerSpan.style.opacity = '0.9';
+                flowerSpan.style.animation = `floatUp ${Math.random() * 2 + 1.8}s ease-out forwards`;
+                document.body.appendChild(flowerSpan);
+                setTimeout(() => {
+                    if (flowerSpan && flowerSpan.remove) flowerSpan.remove();
+                }, 2500);
+            }
+        }
+
+        // extra sad animal dynamic upgrade after many no clicks (mobile friendly)
+        function updateAnimalMessages(clickCount) {
+            const sayings = document.querySelectorAll('.saying');
+            if (!sayings.length) return;
+            if (clickCount >= 2) {
+                if (clickCount === 2) {
+                    sayings[0].innerHTML = '"💔 sorry... forgive?"';
+                    sayings[1].innerHTML = '"meow please 💧"';
+                    sayings[2].innerHTML = '"I beg you 🥺"';
+                    sayings[3].innerHTML = '"fool says sorry again 💔"';
+                } else if (clickCount >= 4 && clickCount < 7) {
+                    sayings[0].innerHTML = '"🥺 every NO breaks me"';
+                    sayings[1].innerHTML = '"please click YES now"';
+                    sayings[2].innerHTML = '"I am a total fool"';
+                    sayings[3].innerHTML = '"forgive... forgive..."';
+                } else if (clickCount >= 7) {
+                    sayings[0].innerHTML = '"😭 YES is huge! click!"';
+                    sayings[1].innerHTML = '"mercy please 💗"';
+                    sayings[2].innerHTML = '"the YES loves you"';
+                    sayings[3].innerHTML = '"sorry x infinity 💔"';
+                }
+            }
+        }
+
+        // sad tear effect on mobile/desktop
+        function addCryingEffect() {
+            const tear = document.createElement('div');
+            tear.innerText = '💧';
+            tear.style.position = 'fixed';
+            tear.style.left = (noBtn.getBoundingClientRect().left + noBtn.clientWidth / 2) + 'px';
+            tear.style.top = (noBtn.getBoundingClientRect().top - 10) + 'px';
+            tear.style.fontSize = '28px';
+            tear.style.pointerEvents = 'none';
+            tear.style.opacity = '0.8';
+            tear.style.zIndex = '9999';
+            tear.style.transition = 'all 0.8s ease-out';
+            document.body.appendChild(tear);
+            setTimeout(() => {
+                tear.style.transform = 'translateY(40px) scale(0.5)';
+                tear.style.opacity = '0';
+                setTimeout(() => { if (tear && tear.remove) tear.remove(); }, 800);
+            }, 30);
+        }
+
+        // add floating sad emoji (extra dramatic)
+        function floatSadEmoji() {
+            const sadEmojis = ['😿', '💔', '😭', '🥺', '🐶💧', '🐱💔'];
+            const emojiSpan = document.createElement('div');
+            emojiSpan.innerText = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+            emojiSpan.style.position = 'fixed';
+            emojiSpan.style.left = Math.random() * (window.innerWidth - 60) + 'px';
+            emojiSpan.style.top = Math.random() * (window.innerHeight * 0.6) + 'px';
+            emojiSpan.style.fontSize = '2rem';
+            emojiSpan.style.pointerEvents = 'none';
+            emojiSpan.style.opacity = '0.7';
+            emojiSpan.style.animation = 'fadeOutUp 1.2s forwards';
+            emojiSpan.style.zIndex = '1000';
+            document.body.appendChild(emojiSpan);
+            setTimeout(() => { if (emojiSpan && emojiSpan.remove) emojiSpan.remove(); }, 1100);
+        }
+
+        // YES button handler (forgiveness)
+        function onYesClick() {
+            responseMsgDiv.innerHTML = "💖🌸✨ YAY! You forgave this fool! I promise to be wiser. Thank you, sweet soul! 🌸💖🌹<br> 🥺❤️ All the sad animals are dancing with joy! 🐶🐱🐻‍❄️🐧";
+            responseMsgDiv.style.background = "#e0ffeddd";
+            responseMsgDiv.style.color = "#2b6e4a";
+            responseMsgDiv.style.fontWeight = "bold";
+            // add happy bounce effect for yes button
+            yesBtn.animate([{ transform: `scale(${currentYesScale * 0.94})` }, { transform: `scale(${currentYesScale})` }], { duration: 200, iterations: 1 });
+            createFloatingFlowerEffect(14);
+            // restore animal messages to happy? but keep showing cute version
+            const sayings = document.querySelectorAll('.saying');
+            if (sayings.length) {
+                sayings[0].innerHTML = '"🎉 forgiven! yay!"';
+                sayings[1].innerHTML = '"🐱💖 thank you!"';
+                sayings[2].innerHTML = '"🌈 no more fool"';
+                sayings[3].innerHTML = '"❤️ we are happy!"';
+            }
+            // disable further "no" enlargement? no, but user still can click no but we show context: we can keep the behavior, but message shows forgiven already.
+            // We ensure that after forgiveness, pressing no doesn't spoil too much, but we maintain the gimmick but overriding text. (soft)
+            // We'll set a flag to not override forgiveness state fully but still let buttons work but will show love.
+            window.forgiven = true;
+            // Add extra flying hearts
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('span');
+                heart.innerText = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.bottom = '-10px';
+                heart.style.fontSize = (Math.random() * 24 + 20) + 'px';
+                heart.style.animation = `floatUp ${Math.random() * 1.8 + 1.2}s ease-out forwards`;
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '998';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        // NO button handler: each press → YES grows, sad messages, flowers & sorry theme
+        function onNoClick() {
+            noClickCount++;
+            // enlarge YES button each time
+            currentYesScale += scaleIncrement;
+            if (currentYesScale > maxScale) currentYesScale = maxScale;
+            updateYesButtonScale(currentYesScale);
+            
+            // dynamic sad messages based on count, sorry theme + roses
+            const sadMessages = [
+                "😭 Oh no... you said NO... but the YES button grows bigger... please reconsider? 💔",
+                "🥺 Another NO... I'm truly a fool. Look, YES is larger now... forgive me? 🌹🥀",
+                "💔 Ouch.. my foolish heart hurts. But look! YES is getting HUGE... click it? 🌸",
+                "😿 Please... every NO makes me realize I'm an idiot. The YES loves you more... 😢🌼",
+                "✨ The sad animals are crying more... BUT YES WILL CONQUER. Forgive me? 🙏🌷",
+                "💗 That NO stings, yet my hope grows. YES is almost impossible to ignore! 🌹🌹",
+                "🌈 I'll keep apologizing forever. That giant YES button is waiting for your love. Click it 💗"
+            ];
+            let msgIdx = Math.min(noClickCount - 1, sadMessages.length - 1);
+            if (msgIdx < 0) msgIdx = 0;
+            let dynamicMsg = sadMessages[msgIdx];
+            if (noClickCount >= sadMessages.length) {
+                dynamicMsg = `💔 I've counted ${noClickCount} NO${noClickCount > 1 ? 's' : ''}... but I deserve it. Yet the YES button is gigantic now. Please have mercy on this fool. 🌹🌹🌹 (click YES to stop the sorrow)`;
+            }
+            responseMsgDiv.innerHTML = `🌹 ${dynamicMsg} 🌹 <br><span style="font-size:0.8rem;">🐶💧 sorry again...</span>`;
+            responseMsgDiv.style.background = "#fff0f3";
+            responseMsgDiv.style.color = "#ac4b62";
+            
+            // animations and extra sorry flowers
+            addCryingEffect();
+            floatSadEmoji();
+            
+            // animate NO button tiny shake
+            noBtn.style.transform = "translateX(3px) scale(0.97)";
+            setTimeout(() => { if(noBtn) noBtn.style.transform = ""; }, 150);
+            
+            // update sad animal sayings after some clicks
+            updateAnimalMessages(noClickCount);
+            
+            // additional falling rose petals on NO click
+            for (let i = 0; i < 3; i++) {
+                const petal = document.createElement('span');
+                petal.innerText = '🥀';
+                petal.style.position = 'fixed';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.top = '-20px';
+                petal.style.fontSize = (Math.random() * 20 + 18) + 'px';
+                petal.style.opacity = '0.7';
+                petal.style.animation = `floatUp ${Math.random() * 2 + 2}s ease-in forwards`;
+                petal.style.pointerEvents = 'none';
+                document.body.appendChild(petal);
+                setTimeout(() => petal.remove(), 2800);
+            }
+
+            // if forgiven flag previously triggered, we keep message but still enlarge button maybe
+            if (window.forgiven) {
+                responseMsgDiv.innerHTML += "<br>💌 You already forgave me, but feel free to click YES again! 💌";
+            }
+        }
+
+        // combine animated styles
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-650px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            @keyframes fadeOutUp {
+                0% { transform: translateY(0px) scale(1); opacity: 0.9; }
+                100% { transform: translateY(-180px) scale(0.7); opacity: 0; }
+            }
+            @media (max-width: 550px) {
+                .btn:active {
+                    transform: scale(0.95);
+                }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+        
+        // attach event listeners with touch/mouse compatibility
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            onNoClick();
+        });
+        
+        yesBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            onYesClick();
+        });
+        
+        // initial message
+        responseMsgDiv.innerHTML = "🌷 click YES to forgive this fool... or keep pressing NO? 🌷";
+        
+        // extra floating roses ambient (lightweight)
+        setInterval(() => {
+            if (document.hasFocus() && Math.random() > 0.88) {
+                const ambientRose = document.createElement('span');
+                ambientRose.innerText = '🌹';
+                ambientRose.style.position = 'fixed';
+                ambientRose.style.left = Math.random() * 100 + '%';
+                ambientRose.style.bottom = '-20px';
+                ambientRose.style.fontSize = (Math.random() * 20 + 16) + 'px';
+                ambientRose.style.opacity = '0.4';
+                ambientRose.style.pointerEvents = 'none';
+                ambientRose.style.animation = 'floatUp 6s linear forwards';
+                ambientRose.style.zIndex = '1';
+                document.body.appendChild(ambientRose);
+                setTimeout(() => ambientRose.remove(), 6000);
+            }
+        }, 3000);
+        
+        // ensure YES button touch friendly: no double tap zoom side effects (handled by CSS)
+        yesBtn.addEventListener('touchstart', (e) => {
+            // just to ensure immediate feedback
+            yesBtn.style.transform = `scale(${currentYesScale * 0.97})`;
+        }, { passive: true });
+        yesBtn.addEventListener('touchend', () => {
+            yesBtn.style.transform = `scale(${currentYesScale})`;
+        });
+        noBtn.addEventListener('touchstart', () => {
+            noBtn.style.transform = "scale(0.95)";
+        });
+        noBtn.addEventListener('touchend', () => {
+            noBtn.style.transform = "";
+        });
+    })();
+</script>
+</body>
+</html>
